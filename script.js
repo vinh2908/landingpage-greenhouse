@@ -6,12 +6,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileDrawer = document.getElementById('mobile-drawer');
   const toTopBtn = document.getElementById('to-top');
 
-  // Scroll progress bar
+  // Scroll progress bar & hero scroll parallax
+  const heroSection = document.querySelector('.hero');
+  const parallaxEls = document.querySelectorAll('.hero-parallax');
+  let mouseX = 0;
+  let mouseY = 0;
+
+  const updateHeroParallax = () => {
+    const scrollY = window.scrollY || 0;
+    const isDesktop = window.matchMedia('(min-width: 1025px)').matches;
+    parallaxEls.forEach(el => {
+      if (!isDesktop) {
+        el.style.setProperty('--px', '0px');
+        el.style.setProperty('--py', '0px');
+        return;
+      }
+      const speed = Number(el.getAttribute('data-speed') || 0.05);
+      const sy = Math.min(scrollY * speed, 36);
+      const px = mouseX * speed * 160;
+      const py = sy + mouseY * speed * 130;
+      el.style.setProperty('--px', `${px.toFixed(1)}px`);
+      el.style.setProperty('--py', `${py.toFixed(1)}px`);
+    });
+  };
+
+  heroSection?.addEventListener('mousemove', e => {
+    if (!window.matchMedia('(min-width: 1025px)').matches) return;
+    const r = heroSection.getBoundingClientRect();
+    mouseX = (e.clientX - r.left) / r.width - 0.5;
+    mouseY = (e.clientY - r.top) / r.height - 0.5;
+    requestAnimationFrame(updateHeroParallax);
+  });
+
+  heroSection?.addEventListener('mouseleave', () => {
+    mouseX = 0;
+    mouseY = 0;
+    requestAnimationFrame(updateHeroParallax);
+  });
+
   const updateScroll = () => {
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
     const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+    updateHeroParallax();
   };
   window.addEventListener('scroll', updateScroll, { passive: true });
   updateScroll();
@@ -40,7 +78,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll reveal
+  // Staggered scroll reveal across sibling groups
+  const staggerContainers = document.querySelectorAll(
+    '.why-grid, .svc-list, .seg-grid, .flow-steps, .feat-grid, .moment-track, .rev-grid, .stats-grid'
+  );
+  staggerContainers.forEach(group => {
+    group.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.setProperty('--stagger', `${Math.min(idx * 75, 420)}ms`);
+    });
+  });
+
   const reveals = document.querySelectorAll('.reveal');
   const revealVisible = () => {
     const vh = window.innerHeight || 900;
@@ -72,6 +119,25 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
   window.addEventListener('scroll', revealVisible, { passive: true });
+  window.addEventListener('hashchange', revealVisible);
+
+  // Subtle 3D tilt hover on cards (desktop)
+  const tiltTargets = document.querySelectorAll(
+    '.why-card, .seg-card, .feat-card, .rev-card, .svc-feature, .cta-app-card, .stat'
+  );
+  tiltTargets.forEach(card => {
+    card.classList.add('tilt-card');
+    card.addEventListener('mousemove', e => {
+      if (!window.matchMedia('(min-width: 1025px)').matches) return;
+      const r = card.getBoundingClientRect();
+      const rx = -((e.clientY - r.top) / r.height - 0.5) * 6;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
 
   // Count-up stats
   const counters = document.querySelectorAll('.counter');
@@ -81,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = Number(el.getAttribute('data-target') || 0);
     if (!target) return;
     const start = performance.now();
-    const duration = 700;
+    const duration = 900;
     const tick = now => {
       const p = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);

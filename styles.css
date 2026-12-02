@@ -173,7 +173,20 @@ h2.title em {
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 34px rgba(10, 32, 21, 0.18);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn .ic {
+  transition: transform 0.22s ease;
+}
+
+.btn:hover .ic {
+  transform: translateX(4px);
 }
 
 .btn-block {
@@ -358,9 +371,76 @@ header.site {
     radial-gradient(700px 500px at -10% 108%, rgba(34, 197, 94, 0.14), transparent 55%),
     linear-gradient(180deg, #F3F9F0, var(--paper));
   overflow: hidden;
+  position: relative;
+}
+
+/* Drifting SVG Leaves (Zero Emoji) */
+.leaf {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: var(--green);
+  opacity: 0.32;
+  z-index: 1;
+  pointer-events: none;
+  animation: driftLeaf 11s ease-in-out infinite;
+}
+
+.leaf svg {
+  width: 100%;
+  height: 100%;
+  fill: rgba(34, 197, 94, 0.18);
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leaf-1 { left: 4%; top: 72px; }
+.leaf-2 { left: 46%; top: 26px; width: 18px; height: 18px; animation-delay: 2.2s; }
+.leaf-3 { right: 3%; top: 190px; width: 28px; height: 28px; animation-delay: 4.5s; }
+.leaf-4 { left: 38%; bottom: 30px; width: 17px; height: 17px; animation-delay: 6.5s; }
+
+@keyframes driftLeaf {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-22px) rotate(24deg); }
+  66% { transform: translateY(8px) rotate(-14deg); }
+}
+
+/* Hero Staggered Entrance */
+.hero-anim {
+  animation: heroEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--hd, 0s) both;
+}
+
+.hero-pop {
+  animation: popEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--hd, 0.6s) both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.02fr 0.98fr;
   gap: 44px;
@@ -461,6 +541,11 @@ header.site {
   min-height: 550px;
 }
 
+.hero-parallax {
+  will-change: transform;
+  transition: transform 0.18s ease-out;
+}
+
 .hero-photo {
   position: absolute;
   right: 0;
@@ -471,8 +556,9 @@ header.site {
   border-radius: 28px;
   box-shadow: var(--sh-lg);
   border: 6px solid #fff;
-  transform: rotate(1.5deg);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(1.5deg);
   z-index: 1;
+  animation: heroPhotoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 .hero-photo2 {
@@ -485,8 +571,9 @@ header.site {
   border-radius: 22px;
   box-shadow: var(--sh-lg);
   border: 5px solid #fff;
-  transform: rotate(-2.5deg);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-2.5deg);
   z-index: 3;
+  animation: heroPhoto2In 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
 }
 
 .phone-mockup {
@@ -499,9 +586,24 @@ header.site {
   padding: 10px;
   box-shadow: var(--sh-lg);
   border: 3px solid #1E3F2C;
-  transform: rotate(-2deg);
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-2deg);
   z-index: 4;
-  animation: floatSlow 6s ease-in-out infinite;
+  animation: phoneEntrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+@keyframes heroPhotoIn {
+  from { opacity: 0; transform: translateY(36px) rotate(5deg); }
+  to { opacity: 1; transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(1.5deg); }
+}
+
+@keyframes heroPhoto2In {
+  from { opacity: 0; transform: translateY(30px) rotate(-6deg); }
+  to { opacity: 1; transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-2.5deg); }
+}
+
+@keyframes phoneEntrance {
+  from { opacity: 0; transform: translateY(42px) rotate(-5deg); }
+  to { opacity: 1; transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-2deg); }
 }
 
 .phone-notch {
@@ -601,6 +703,15 @@ header.site {
   box-shadow: var(--sh-lg);
   padding: 13px 18px;
   font-size: 12.5px;
+}
+
+.sos-inner {
+  animation: pulseSos 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseSos {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
 }
 
 .sos b {
@@ -1767,18 +1878,41 @@ footer.site a:hover {
   padding: 13px 20px;
   border-radius: 999px;
   box-shadow: 0 16px 34px rgba(34, 197, 94, 0.42);
+  animation: ringCall 2.6s ease-in-out infinite;
 }
 
-/* Scroll Reveal */
+@keyframes ringCall {
+  0%, 100% { transform: rotate(0deg); }
+  4% { transform: rotate(-3deg) scale(1.05); }
+  8% { transform: rotate(3deg); }
+  12% { transform: rotate(0deg); }
+}
+
+/* Scroll Reveal with Stagger */
 .js-ready .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms);
 }
 
 .js-ready .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Responsive */
