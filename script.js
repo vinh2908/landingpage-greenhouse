@@ -1,24 +1,27 @@
-// GreenHouse Landing Page Interactions
-
 document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('js-ready');
 
-  const header = document.getElementById('site-header');
+  const progressBar = document.getElementById('scroll-progress');
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const toTopBtn = document.getElementById('to-top');
 
-  // Sticky header shadow
-  const onScroll = () => {
-    if (window.scrollY > 12) {
-      header?.classList.add('scrolled');
-    } else {
-      header?.classList.remove('scrolled');
-    }
+  // Scroll progress bar
+  const updateScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
 
-  // Mobile drawer toggle
+  // Back to top
+  toTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Mobile drawer
   menuToggle?.addEventListener('click', () => {
     const isHidden = mobileDrawer?.hasAttribute('hidden');
     if (isHidden) {
@@ -37,111 +40,177 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll reveal (immediately reveal elements already in or above viewport)
+  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
-  const revealInView = () => {
+  const revealVisible = () => {
     const vh = window.innerHeight || 900;
     reveals.forEach(el => {
       if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.96) {
+      if (el.getBoundingClientRect().top < vh * 0.96) {
         el.classList.add('is-visible');
       }
     });
   };
-  revealInView();
+  revealVisible();
 
   if ('IntersectionObserver' in window) {
-    const revealObs = new IntersectionObserver(
+    const obs = new IntersectionObserver(
       entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObs.unobserve(entry.target);
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            obs.unobserve(e.target);
           }
         });
       },
       { threshold: 0.08 }
     );
     reveals.forEach(el => {
-      if (!el.classList.contains('is-visible')) revealObs.observe(el);
+      if (!el.classList.contains('is-visible')) obs.observe(el);
     });
   } else {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
+  window.addEventListener('scroll', revealVisible, { passive: true });
 
-  window.addEventListener('scroll', revealInView, { passive: true });
-  window.addEventListener('hashchange', revealInView);
-
-  // Count-up numbers
+  // Count-up stats
   const counters = document.querySelectorAll('.counter');
   const animateCounter = el => {
-    if (el.dataset.animated) return;
-    el.dataset.animated = '1';
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
     const target = Number(el.getAttribute('data-target') || 0);
     if (!target) return;
-    const duration = 700;
     const start = performance.now();
-    const step = now => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+    const duration = 700;
+    const tick = now => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = String(Math.round(target * eased));
-      if (progress < 1) requestAnimationFrame(step);
+      if (p < 1) requestAnimationFrame(tick);
     };
-    requestAnimationFrame(step);
+    requestAnimationFrame(tick);
   };
 
   if ('IntersectionObserver' in window) {
-    const counterObs = new IntersectionObserver(
+    const cObs = new IntersectionObserver(
       entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            counterObs.unobserve(entry.target);
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            animateCounter(e.target);
+            cObs.unobserve(e.target);
           }
         });
       },
       { threshold: 0.3 }
     );
-    counters.forEach(c => counterObs.observe(c));
-  }
-
-  // Subtle hero parallax on desktop
-  const parallaxEl = document.querySelector('[data-parallax]');
-  if (parallaxEl && window.matchMedia('(min-width: 1025px)').matches) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        const y = window.scrollY * 0.05;
-        parallaxEl.style.transform = `translateY(${Math.min(y, 24)}px)`;
-      },
-      { passive: true }
-    );
+    counters.forEach(c => cObs.observe(c));
   }
 
   // Service category filter tabs
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const serviceCards = document.querySelectorAll('.service-card');
-
-  tabBtns.forEach(btn => {
+  const svcTabBtns = document.querySelectorAll('[data-svc-cat]');
+  const svcRows = document.querySelectorAll('#svc-list .svc-row');
+  svcTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-category');
-      tabBtns.forEach(b => {
-        b.classList.remove('active');
+      const cat = btn.getAttribute('data-svc-cat');
+      svcTabBtns.forEach(b => {
+        b.classList.remove('on');
         b.setAttribute('aria-selected', 'false');
       });
-      btn.classList.add('active');
+      btn.classList.add('on');
       btn.setAttribute('aria-selected', 'true');
-
-      serviceCards.forEach(card => {
-        const cardCat = card.getAttribute('data-cat');
-        if (cat === 'all' || cardCat === cat) {
-          card.classList.remove('hidden-card');
-          card.classList.add('is-visible');
+      svcRows.forEach(row => {
+        const rcat = row.getAttribute('data-cat');
+        if (cat === 'all' || rcat === cat) {
+          row.classList.remove('hidden-item');
+          row.classList.add('is-visible');
         } else {
-          card.classList.add('hidden-card');
+          row.classList.add('hidden-item');
         }
       });
     });
   });
+
+  // Feature filter tabs
+  const featTabBtns = document.querySelectorAll('[data-feat-cat]');
+  const featCards = document.querySelectorAll('#feat-grid .feat-card');
+  featTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-feat-cat');
+      featTabBtns.forEach(b => {
+        b.classList.remove('on');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('on');
+      btn.setAttribute('aria-selected', 'true');
+      featCards.forEach(card => {
+        const cats = (card.getAttribute('data-fcat') || '').split(' ');
+        if (cat === 'all' || cats.includes(cat)) {
+          card.classList.remove('hidden-item');
+          card.classList.add('is-visible');
+        } else {
+          card.classList.add('hidden-item');
+        }
+      });
+    });
+  });
+
+  // Interactive Price Estimator (1:1 real app prices + Top 3 multipliers)
+  const SERVICE_PRICES = {
+    housekeeping: { price: 75000, unit: 'giờ', min: 2, max: 8, def: 3 },
+    cooking: { price: 80000, unit: 'giờ', min: 2, max: 6, def: 2 },
+    deep: { price: 1000000, unit: 'gói', min: 1, max: 3, def: 1 },
+    care: { price: 150000, unit: 'giờ', min: 2, max: 8, def: 3 },
+    laundry: { price: 20000, unit: 'kg', min: 2, max: 15, def: 5 },
+    electric: { price: 250000, unit: 'ca', min: 1, max: 4, def: 1 },
+    ac: { price: 250000, unit: 'máy', min: 1, max: 6, def: 2 },
+  };
+
+  const estService = document.getElementById('est-service');
+  const estQty = document.getElementById('est-qty');
+  const estQtyVal = document.getElementById('est-qty-val');
+  const estUnitLabel = document.getElementById('est-unit-label');
+  const estBaseRate = document.getElementById('est-base-rate');
+  const estTierLabel = document.getElementById('est-tier-label');
+  const estTotal = document.getElementById('est-total');
+  const tierBtns = document.querySelectorAll('.tier-btn');
+
+  let currentMult = 1;
+  let currentTierName = 'Thường (×1.0)';
+
+  const formatVnd = num => Math.round(num).toLocaleString('vi-VN') + 'đ';
+
+  const renderEstimate = () => {
+    if (!estService || !estQty) return;
+    const cfg = SERVICE_PRICES[estService.value] || SERVICE_PRICES.housekeeping;
+    const qty = Number(estQty.value || cfg.def);
+    if (estUnitLabel) estUnitLabel.textContent = cfg.unit;
+    if (estQtyVal) estQtyVal.textContent = `${qty} ${cfg.unit}`;
+    if (estBaseRate) estBaseRate.textContent = `${formatVnd(cfg.price)}/${cfg.unit}`;
+    if (estTierLabel) estTierLabel.textContent = currentTierName;
+    if (estTotal) estTotal.textContent = formatVnd(cfg.price * qty * currentMult);
+  };
+
+  estService?.addEventListener('change', () => {
+    const cfg = SERVICE_PRICES[estService.value] || SERVICE_PRICES.housekeeping;
+    if (estQty) {
+      estQty.min = String(cfg.min);
+      estQty.max = String(cfg.max);
+      estQty.value = String(cfg.def);
+    }
+    renderEstimate();
+  });
+
+  estQty?.addEventListener('input', renderEstimate);
+
+  tierBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tierBtns.forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      currentMult = Number(btn.getAttribute('data-mult') || 1);
+      currentTierName = btn.getAttribute('data-tier') || 'Thường (×1.0)';
+      renderEstimate();
+    });
+  });
+
+  renderEstimate();
 });
