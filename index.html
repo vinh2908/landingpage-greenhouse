@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenHouse — Giúp việc nhà, Sửa chữa &amp; Cứu hộ SOS tận tâm</title>
+  <meta name="description" content="GreenHouse kết nối gia đình với đối tác thợ xác thực e-KYC 100%. Đặt việc nhanh, chọn Top 3 hạng thợ Thường/Plus/Premium, SOS có mặt sau 15 phút, theo dõi GPS trực tiếp và giữ tiền Escrow an toàn." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="GreenHouse Trang chủ">
+        <img src="assets/images/logo.png" alt="Logo GreenHouse" class="brand-logo" width="44" height="44" />
+        <div class="brand-text">
+          <span class="brand-name">GreenHouse</span>
+          <span class="brand-tag">Chạm là có thợ</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a href="#ve-chung-toi">Về GreenHouse</a>
+        <a href="#dich-vu">Dịch vụ &amp; Giá</a>
+        <a href="#giai-phap">Giải pháp</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#danh-gia">Đánh giá</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:0365290805" class="btn btn-ghost-sm hide-mobile">
+          <span class="icon-phone" aria-hidden="true">☎</span> 0365 290 805
+        </a>
+        <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Mở App Khách
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="nav-mobile" aria-label="Menu di động">
+        <a href="#ve-chung-toi">Về GreenHouse</a>
+        <a href="#vi-sao-chon">Vì sao chọn</a>
+        <a href="#dich-vu">Dịch vụ &amp; Giá</a>
+        <a href="#giai-phap">Giải pháp</a>
+        <a href="#quy-trinh">Quy trình 5 bước</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#gallery">Hình ảnh thực tế</a>
+        <a href="#danh-gia">Đánh giá</a>
+        <a href="#lien-he">Liên hệ</a>
+        <div class="mobile-drawer-cta">
+          <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Mở App Đặt Việc</a>
+          <a href="tel:0365290805" class="btn btn-outline btn-block">Hotline: 0365 290 805</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero section-cream">
+      <div class="hero-bg-blob hero-bg-blob-1" aria-hidden="true"></div>
+      <div class="hero-bg-blob hero-bg-blob-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="pill-badge pill-green">✓ Thợ e-KYC 100%</span>
+            <span class="pill-badge pill-amber">⚡ SOS có mặt sau 15 phút</span>
+            <span class="pill-badge pill-cream">🛡 Giữ tiền Escrow</span>
+          </div>
+          <h1 class="hero-title">
+            Giúp việc nhà &amp; Sửa chữa tận tâm — <span class="text-gradient">An tâm từng phút</span>
+          </h1>
+          <p class="hero-subtitle">
+            Đặt lịch nhanh trên app GreenHouse với bảng giá minh bạch từng dịch vụ. Tự chọn thợ <strong>Top 3 (Thường, Plus, Premium)</strong>, theo dõi <strong>GPS trực tiếp</strong>, gọi điện bảo mật trong app và chỉ giải ngân <strong>Escrow</strong> khi bạn nghiệm thu hài lòng.
+          </p>
+          <div class="hero-cta-group">
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Mở App Đặt Việc Ngay
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#dich-vu" class="btn btn-outline btn-lg">
+              Xem Bảng Giá Dịch Vụ
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num"><span class="counter" data-target="15">15</span> phút</div>
+              <div class="stat-label">SOS thợ có mặt</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num"><span class="counter" data-target="100">100</span>%</div>
+              <div class="stat-label">Thợ xác thực e-KYC</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">Top <span class="counter" data-target="3">3</span></div>
+              <div class="stat-label">Thường · Plus · Premium</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num"><span class="counter" data-target="12">12</span>+</div>
+              <div class="stat-label">Dịch vụ gia đình</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-parallax="0.06">
+          <div class="hero-photo-frame">
+            <img src="assets/images/gallery-living.jpg" alt="Không gian nhà cửa sạch sẽ tinh tươm cùng GreenHouse" class="hero-photo" />
+            <div class="hero-photo-overlay"></div>
+          </div>
+
+          <div class="floating-card fc-top-left">
+            <div class="fc-icon fc-icon-green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="fc-title">Giữ tiền Escrow 100%</div>
+              <div class="fc-sub">Nghiệm thu xong mới giải ngân</div>
+            </div>
+          </div>
+
+          <div class="floating-card fc-bottom-right">
+            <div class="fc-icon fc-icon-amber">⚡</div>
+            <div>
+              <div class="fc-title">SOS Khẩn Cấp 15 Phút</div>
+              <div class="fc-sub">Theo dõi GPS trực tiếp trên app</div>
+            </div>
+          </div>
+
+          <div class="floating-card fc-mid-right">
+            <div class="tier-dots">
+              <span class="tier-pill t-std">Thường</span>
+              <span class="tier-pill t-plus">Plus</span>
+              <span class="tier-pill t-prem">Premium</span>
+            </div>
+            <div class="fc-sub">Top 3 hạng thợ minh bạch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MARQUEE -->
+    <section class="marquee-section" aria-label="Điểm nổi bật dịch vụ">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>Giúp việc theo giờ 75.000đ/giờ</span><span class="sep">✦</span>
+          <span>Nấu ăn gia đình 80.000đ/giờ</span><span class="sep">✦</span>
+          <span>Tổng vệ sinh 1.000.000đ/gói</span><span class="sep">✦</span>
+          <span>Chăm sóc người già &amp; trẻ nhỏ 150.000đ/giờ</span><span class="sep">✦</span>
+          <span>Giặt ủi 20.000đ/kg</span><span class="sep">✦</span>
+          <span>Sửa điện 250.000đ/ca</span><span class="sep">✦</span>
+          <span>Vệ sinh máy lạnh 250.000đ/máy</span><span class="sep">✦</span>
+          <span>SOS thợ có mặt sau 15 phút</span><span class="sep">✦</span>
+          <span>Giữ tiền Escrow 100%</span><span class="sep">✦</span>
+          <span>Thợ e-KYC 100%</span><span class="sep">✦</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>Giúp việc theo giờ 75.000đ/giờ</span><span class="sep">✦</span>
+          <span>Nấu ăn gia đình 80.000đ/giờ</span><span class="sep">✦</span>
+          <span>Tổng vệ sinh 1.000.000đ/gói</span><span class="sep">✦</span>
+          <span>Chăm sóc người già &amp; trẻ nhỏ 150.000đ/giờ</span><span class="sep">✦</span>
+          <span>Giặt ủi 20.000đ/kg</span><span class="sep">✦</span>
+          <span>Sửa điện 250.000đ/ca</span><span class="sep">✦</span>
+          <span>Vệ sinh máy lạnh 250.000đ/máy</span><span class="sep">✦</span>
+          <span>SOS thợ có mặt sau 15 phút</span><span class="sep">✦</span>
+          <span>Giữ tiền Escrow 100%</span><span class="sep">✦</span>
+          <span>Thợ e-KYC 100%</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VỀ GREEN HOUSE -->
+    <section id="ve-chung-toi" class="section section-white">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-img-wrap">
+            <img src="assets/images/about-home.jpg" alt="Dịch vụ chăm sóc và dọn dẹp nhà cửa GreenHouse" loading="lazy" />
+            <div class="about-badge-card">
+              <img src="assets/images/logo.png" alt="GreenHouse" width="48" height="48" />
+              <div>
+                <strong>GreenHouse</strong>
+                <span>Nền tảng việc nhà &amp; sửa chữa tin cậy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <span class="section-eyebrow">Về GreenHouse</span>
+          <h2 class="section-title">Ngôi nhà sạch đẹp, an toàn với đội ngũ thợ chuẩn e-KYC</h2>
+          <p class="section-desc">
+            GreenHouse ra đời để giải quyết nỗi lo lớn nhất khi gọi người lạ vào nhà: <strong>chất lượng, giá cả và sự an toàn</strong>. Mọi đối tác thợ trên nền tảng đều phải hoàn tất xác thực danh tính <strong>e-KYC 100%</strong> (CCCD gắn chip 2 mặt, nhận diện khuôn mặt trực tiếp và kiểm tra hồ sơ tay nghề) trước khi nhận việc.
+          </p>
+          <p class="section-desc">
+            Bạn có thể đặt việc theo giá niêm yết rõ ràng hoặc đăng việc nhận báo giá, chọn thợ theo 3 hạng <strong>Thường / Plus / Premium</strong>, theo dõi <strong>GPS trực tiếp</strong> và yên tâm tuyệt đối nhờ cơ chế giữ tiền bảo đảm <strong>Escrow</strong>.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-box">
+              <strong>Đặt theo giá niêm yết hoặc nhận báo giá</strong>
+              <span>Linh hoạt mọi nhu cầu từ dọn nhà hằng ngày đến sửa chữa kỹ thuật</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Ảnh &amp; video nghiệm thu minh bạch</strong>
+              <span>Thợ bàn giao rõ ràng, khách kiểm tra hài lòng mới giải ngân Escrow</span>
+            </div>
+          </div>
+          <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Trải Nghiệm App Khách Ngay →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VÌ SAO CHỌN GREEN HOUSE -->
+    <section id="vi-sao-chon" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Vì sao chọn GreenHouse</span>
+          <h2 class="section-title">6 cam kết bảo vệ gia đình bạn trên từng đơn hàng</h2>
+          <p class="section-desc">Mỗi quy trình trong app GreenHouse được thiết kế để bảo vệ quyền lợi khách hàng và đảm bảo chất lượng thợ thực chất.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon">🪪</div>
+            <h3>Thợ xác thực e-KYC 100%</h3>
+            <p>100% đối tác thợ phải xác minh CCCD gắn chip 2 mặt, đối chiếu khuôn mặt trực tiếp và hồ sơ năng lực trước khi nhận việc.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon">🏆</div>
+            <h3>Top 3 Hạng Thợ Minh Bạch</h3>
+            <p>Hệ thống gợi ý Top 3 thợ phù hợp theo 3 hạng <strong>Thường (×1.0)</strong>, <strong>Plus (×1.15)</strong> và <strong>Premium (×1.3)</strong> kèm điểm sao đánh giá thực tế.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon">🔒</div>
+            <h3>Giữ tiền Escrow an toàn</h3>
+            <p>Khoản thanh toán được GreenHouse giữ hộ an toàn. Chỉ khi bạn kiểm tra kết quả và bấm nghiệm thu, tiền công mới chuyển vào ví thợ.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon">🚨</div>
+            <h3>SOS có mặt sau 15 phút</h3>
+            <p>Gặp sự cố chập điện, vỡ ống nước, kẹt khóa hay hỏng máy lạnh? Kích hoạt SOS để kết nối thợ gần nhất đến hỗ trợ sau 15 phút.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon">📍</div>
+            <h3>Theo dõi GPS trực tiếp</h3>
+            <p>Xem vị trí di chuyển của thợ theo thời gian thực trên bản đồ ngay trong app, chủ động nắm bắt thời gian thợ tới nhà.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon">📞</div>
+            <h3>Gọi điện trong app bảo mật</h3>
+            <p>Trao đổi trực tiếp với thợ qua cuộc gọi và tin nhắn tích hợp trong app, bảo mật tuyệt đối số điện thoại cá nhân của bạn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DỊCH VỤ & BẢNG GIÁ THẬT -->
+    <section id="dich-vu" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Dịch vụ &amp; Bảng giá niêm yết</span>
+          <h2 class="section-title">Đầy đủ dịch vụ gia đình — Giá khớp 1:1 trên app</h2>
+          <p class="section-desc">Minh bạch đơn giá ngay từ đầu, không phát sinh chi phí ẩn. Chọn nhóm dịch vụ bên dưới để xem chi tiết.</p>
+        </div>
+
+        <div class="service-tabs reveal" role="tablist" aria-label="Lọc nhóm dịch vụ">
+          <button class="tab-btn active" data-category="all" role="tab" aria-selected="true">Tất cả (12)</button>
+          <button class="tab-btn" data-category="cleaning" role="tab" aria-selected="false">Dọn dẹp &amp; Bếp</button>
+          <button class="tab-btn" data-category="care" role="tab" aria-selected="false">Chăm sóc</button>
+          <button class="tab-btn" data-category="repair" role="tab" aria-selected="false">Kỹ thuật &amp; Sửa chữa</button>
+          <button class="tab-btn" data-category="transport" role="tab" aria-selected="false">Vận chuyển &amp; Khác</button>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-card reveal" data-cat="cleaning">
+            <div class="service-top">
+              <span class="service-emoji">🧹</span>
+              <span class="service-price">75.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Giúp việc theo giờ</h3>
+            <p>Dọn dẹp phòng khách, phòng ngủ, bếp, nhà vệ sinh; quét lau sàn, lau bụi, rửa chén bát và sắp xếp gọn gàng.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="cleaning">
+            <div class="service-top">
+              <span class="service-emoji">🍳</span>
+              <span class="service-price">80.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Nấu ăn gia đình</h3>
+            <p>Đi chợ hoặc sơ chế nguyên liệu có sẵn, nấu bữa cơm gia đình theo khẩu vị và dọn sạch khu vực bếp sau khi nấu.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="cleaning">
+            <div class="service-top">
+              <span class="service-emoji">✨</span>
+              <span class="service-price">1.000.000đ<span>/gói</span></span>
+            </div>
+            <h3>Tổng vệ sinh nhà cửa</h3>
+            <p>Tổng vệ sinh chuyên sâu toàn bộ nhà ở, căn hộ: hút bụi, chà sàn, lau kính, làm sạch kỹ bếp, tủ kệ và nhà tắm.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="care">
+            <div class="service-top">
+              <span class="service-emoji">🤝</span>
+              <span class="service-price">150.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Chăm sóc người già &amp; Trẻ nhỏ</h3>
+            <p>Trông nom, bầu bạn, hỗ trợ ăn uống đúng giờ, nhắc uống thuốc theo hướng dẫn gia đình với sự kiên nhẫn và chu đáo.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="cleaning">
+            <div class="service-top">
+              <span class="service-emoji">👕</span>
+              <span class="service-price">20.000đ<span>/kg</span></span>
+            </div>
+            <h3>Giặt ủi quần áo</h3>
+            <p>Phân loại quần áo, giặt máy hoặc giặt tay đồ dễ hỏng, phơi đúng cách, gấp gọn và ủi phẳng trang phục hằng ngày.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="repair">
+            <div class="service-top">
+              <span class="service-emoji">⚡</span>
+              <span class="service-price">250.000đ<span>/ca</span></span>
+            </div>
+            <h3>Sửa điện gia dụng</h3>
+            <p>Kiểm tra chập điện, nhảy aptomat (CB), thay công tắc, ổ cắm, lắp đèn chiếu sáng và kiểm tra an toàn điện.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="repair">
+            <div class="service-top">
+              <span class="service-emoji">❄️</span>
+              <span class="service-price">250.000đ<span>/máy</span></span>
+            </div>
+            <h3>Vệ sinh máy lạnh</h3>
+            <p>Vệ sinh lưới lọc, xịt rửa dàn lạnh, dàn nóng, thông ống thoát nước và kiểm tra độ lạnh, tình trạng gas máy lạnh.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="repair">
+            <div class="service-top">
+              <span class="service-emoji">🔧</span>
+              <span class="service-price">300.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Sửa ống nước</h3>
+            <p>Xử lý rò rỉ vòi nước, đường ống cấp thoát nước, thay van khóa, bộ xả bồn cầu, xi-phông và thông tắc chậu rửa.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="care">
+            <div class="service-top">
+              <span class="service-emoji">🐾</span>
+              <span class="service-price">100.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Chăm sóc thú cưng</h3>
+            <p>Cho thú cưng ăn uống đúng bữa, thay nước sạch, dắt đi dạo, dọn khay cát và cập nhật tình hình bé khi hoàn tất.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="transport">
+            <div class="service-top">
+              <span class="service-emoji">📦</span>
+              <span class="service-price">300.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Chuyển nhà</h3>
+            <p>Phân loại, đóng gói đồ đạc, khuân vác lên xuống xe, tháo lắp nội thất gọn nhẹ và sắp xếp vào phòng mới.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card reveal" data-cat="transport">
+            <div class="service-top">
+              <span class="service-emoji">🚚</span>
+              <span class="service-price">200.000đ<span>/giờ</span></span>
+            </div>
+            <h3>Bốc hàng, vận chuyển</h3>
+            <p>Phụ bốc xếp hàng hóa, di dời đồ đạc nặng, sắp xếp gọn gàng tại kho bãi, cửa hàng hoặc nhà riêng theo yêu cầu.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đặt ngay trên app →</a>
+          </article>
+
+          <article class="service-card service-card-custom reveal" data-cat="transport">
+            <div class="service-top">
+              <span class="service-emoji">💡</span>
+              <span class="service-price">Tự set giá</span>
+            </div>
+            <h3>Dịch vụ khác — tự ghi việc, tự set giá</h3>
+            <p>Việc gì cũng đăng được! Tự mô tả yêu cầu riêng, đề xuất ngân sách mong muốn và nhận báo giá từ các thợ phù hợp.</p>
+            <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="service-link">Đăng việc ngay →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GIẢI PHÁP TOÀN DIỆN -->
+    <section id="giai-phap" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Giải pháp theo nhu cầu</span>
+          <h2 class="section-title">Linh hoạt cho từng gia đình, căn hộ &amp; tình huống khẩn cấp</h2>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution-card reveal">
+            <div class="solution-img">
+              <img src="assets/images/svc-cooking.jpg" alt="Đặt việc nhanh &amp; Top 3 chọn thợ" loading="lazy" />
+            </div>
+            <div class="solution-body">
+              <span class="solution-tag">Đặt việc &amp; Top 3 hạng thợ</span>
+              <h3>Chọn đúng thợ theo ngân sách &amp; chất lượng</h3>
+              <p>Hệ thống đề xuất Top 3 thợ tốt nhất ở 3 hạng: <strong>Thường (×1.0)</strong> tiết kiệm, <strong>Plus (×1.15)</strong> cân bằng và <strong>Premium (×1.3)</strong> tay nghề cao.</p>
+            </div>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="solution-img">
+              <img src="assets/images/svc-laundry.jpg" alt="Gói định kỳ và đơn nhóm" loading="lazy" />
+            </div>
+            <div class="solution-body">
+              <span class="solution-tag">Gói định kỳ &amp; Đơn nhóm</span>
+              <h3>Giúp việc theo tháng &amp; Đặt nhiều thợ cùng lúc</h3>
+              <p>Tạo <strong>gói định kỳ</strong> cố định lịch dọn dẹp hằng tuần/tháng, hoặc tạo <strong>đơn nhóm</strong> huy động nhiều thợ cho tổng vệ sinh nhà lớn, chuyển nhà.</p>
+            </div>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="solution-img">
+              <img src="assets/images/svc-repair.jpg" alt="Cứu hộ SOS 15 phút" loading="lazy" />
+            </div>
+            <div class="solution-body">
+              <span class="solution-tag">SOS khẩn cấp</span>
+              <h3>Thợ có mặt sau 15 phút khi có sự cố</h3>
+              <p>Phát sóng ưu tiên tới các thợ kỹ thuật e-KYC gần bạn nhất để xử lý kịp thời sự cố điện, nước, máy lạnh mà không phải chờ đợi lâu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. QUY TRÌNH 5 BƯỚC -->
+    <section id="quy-trinh" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Quy trình 5 bước</span>
+          <h2 class="section-title">Đặt thợ chỉ trong vài chạm trên GreenHouse</h2>
+        </div>
+
+        <div class="steps-timeline">
+          <div class="step-card reveal">
+            <div class="step-num">01</div>
+            <h3>Đặt việc nhanh</h3>
+            <p>Chọn dịch vụ cần làm, thời gian và địa chỉ. Có thể đặt giá niêm yết hoặc đăng việc nhận báo giá.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">02</div>
+            <h3>Chọn thợ Top 3</h3>
+            <p>Xem hồ sơ e-KYC, điểm đánh giá thực tế và chọn thợ hạng Thường, Plus hoặc Premium phù hợp.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">03</div>
+            <h3>Giữ tiền Escrow</h3>
+            <p>Thanh toán an toàn qua VietQR hoặc ví. GreenHouse giữ tiền hộ (Escrow) trong suốt quá trình làm.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">04</div>
+            <h3>Theo dõi GPS &amp; Gọi in-app</h3>
+            <p>Theo dõi vị trí thợ trực tiếp trên bản đồ và gọi điện trao đổi ngay trong app, bảo mật số điện thoại.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">05</div>
+            <h3>Nghiệm thu &amp; Đánh giá</h3>
+            <p>Kiểm tra ảnh/video bàn giao, bấm nghiệm thu để giải ngân cho thợ và gửi đánh giá sao thực tế.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TÍNH NĂNG NỔI BẬT -->
+    <section id="tinh-nang" class="section section-emerald">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <span class="section-eyebrow eyebrow-light">Tính năng có thật trên App</span>
+          <h2 class="section-title">Mọi công cụ bạn cần trong một ứng dụng duy nhất</h2>
+          <p class="section-desc">Đầy đủ tính năng vận hành thực tế trên phiên bản khách hàng GreenHouse.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-pill reveal"><span>📋</span> Đặt việc nhanh &amp; Nhận báo giá</div>
+          <div class="feature-pill reveal"><span>⭐</span> Top 3 chọn thợ (Thường / Plus / Premium)</div>
+          <div class="feature-pill reveal"><span>🚨</span> SOS thợ có mặt sau 15 phút</div>
+          <div class="feature-pill reveal"><span>🗺️</span> Theo dõi GPS trực tiếp</div>
+          <div class="feature-pill reveal"><span>🛡</span> Giữ tiền bảo đảm Escrow 100%</div>
+          <div class="feature-pill reveal"><span>🪪</span> Xác thực danh tính e-KYC CCCD</div>
+          <div class="feature-pill reveal"><span>📞</span> Gọi điện &amp; Chat bảo mật trong app</div>
+          <div class="feature-pill reveal"><span>💬</span> Đánh giá sao &amp; Nhận xét thợ</div>
+          <div class="feature-pill reveal"><span>👥</span> Đơn nhóm nhiều thợ cùng làm</div>
+          <div class="feature-pill reveal"><span>📅</span> Gói định kỳ giúp việc theo tháng</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GALLERY -->
+    <section id="gallery" class="section section-cream">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Không gian sống chuẩn sạch</span>
+          <h2 class="section-title">Hình ảnh dịch vụ thực tế tại gia đình</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-lg reveal">
+            <img src="assets/images/hero-cleaning.jpg" alt="Không gian phòng tắm và nhà cửa sạch bóng" loading="lazy" />
+            <figcaption>Tổng vệ sinh chuyên sâu — 1.000.000đ/gói</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/images/gallery-kitchen.jpg" alt="Không gian bếp sạch sẽ và bữa cơm gia đình" loading="lazy" />
+            <figcaption>Bếp sạch tinh tươm — Nấu ăn gia đình 80.000đ/giờ</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/images/gallery-care.jpg" alt="Chăm sóc người già và trẻ nhỏ tận tâm" loading="lazy" />
+            <figcaption>Chăm sóc tận tâm — 150.000đ/giờ</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/images/svc-laundry.jpg" alt="Giặt ủi quần áo gọn gàng phẳng phiu" loading="lazy" />
+            <figcaption>Giặt ủi phẳng phiu — 20.000đ/kg</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="assets/images/svc-repair.jpg" alt="Sửa điện và vệ sinh máy lạnh chuyên nghiệp" loading="lazy" />
+            <figcaption>Sửa điện &amp; Vệ sinh máy lạnh — 250.000đ</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ĐÁNH GIÁ -->
+    <section id="danh-gia" class="section section-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Đánh giá thực tế</span>
+          <h2 class="section-title">Khách hàng nói gì sau khi nghiệm thu?</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <p class="review-text">“Mình đặt gói giúp việc theo giờ 75.000đ/giờ, chọn cô thợ hạng Plus trong Top 3. Cô làm rất kỹ từ bếp đến phòng khách, có ảnh nghiệm thu rõ ràng mới bấm thanh toán Escrow.”</p>
+            <div class="review-author">
+              <div class="author-avatar">M</div>
+              <div>
+                <strong>Chị Minh Thư</strong>
+                <span>Giúp việc theo giờ · Hạng Plus</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <p class="review-text">“Tối muộn nhà bị nhảy CB mất điện, bấm SOS trên app chưa tới 15 phút là có anh thợ e-KYC gần nhà chạy qua xử lý gọn gàng. Nhìn thấy GPS anh ấy di chuyển trên bản đồ rất yên tâm.”</p>
+            <div class="review-author">
+              <div class="author-avatar">H</div>
+              <div>
+                <strong>Anh Hoàng Nam</strong>
+                <span>Sửa điện SOS · 15 phút có mặt</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-stars" aria-label="5 sao">★★★★★</div>
+            <p class="review-text">“Nhà mình đặt gói định kỳ hằng tuần kèm nấu ăn gia đình 80.000đ/giờ. Gọi điện trao đổi thực đơn ngay trong app không lo lộ số cá nhân, rất tiện lợi và chuyên nghiệp.”</p>
+            <div class="review-author">
+              <div class="author-avatar">L</div>
+              <div>
+                <strong>Cô Lan Anh</strong>
+                <span>Gói định kỳ &amp; Nấu ăn gia đình</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. LIÊN HỆ & CTA CUỐI TRANG -->
+    <section id="lien-he" class="section section-cream">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-content">
+            <span class="section-eyebrow eyebrow-light">Sẵn sàng trải nghiệm</span>
+            <h2>Đặt thợ chuẩn e-KYC ngay hôm nay cùng GreenHouse</h2>
+            <p>Mở app khách trực tiếp trên trình duyệt hoặc liên hệ hotline hỗ trợ 24/7. Giá minh bạch, bảo vệ Escrow 100%.</p>
+            <div class="cta-banner-actions">
+              <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-cream btn-lg">
+                Mở App Khách GreenHouse →
+              </a>
+              <a href="tel:0365290805" class="btn btn-outline-light btn-lg">
+                ☎ Hotline: 0365 290 805
+              </a>
+            </div>
+          </div>
+          <div class="cta-banner-logo">
+            <img src="assets/images/logo.png" alt="Logo GreenHouse" width="140" height="140" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/images/logo.png" alt="Logo GreenHouse" class="brand-logo" width="44" height="44" />
+          <div class="brand-text">
+            <span class="brand-name footer-brand-name">GreenHouse</span>
+            <span class="brand-tag footer-brand-tag">Giúp việc &amp; Sửa chữa tin cậy</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Nền tảng kết nối khách hàng với đối tác thợ xác thực e-KYC 100%. Bảo vệ thanh toán Escrow, theo dõi GPS trực tiếp và hỗ trợ SOS sau 15 phút.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <ul>
+          <li><a href="#ve-chung-toi">Về GreenHouse</a></li>
+          <li><a href="#vi-sao-chon">Vì sao chọn</a></li>
+          <li><a href="#dich-vu">Dịch vụ &amp; Bảng giá</a></li>
+          <li><a href="#quy-trinh">Quy trình 5 bước</a></li>
+          <li><a href="#tinh-nang">Tính năng app</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Dịch vụ nổi bật</h4>
+        <ul>
+          <li><a href="#dich-vu">Giúp việc theo giờ (75.000đ/giờ)</a></li>
+          <li><a href="#dich-vu">Nấu ăn gia đình (80.000đ/giờ)</a></li>
+          <li><a href="#dich-vu">Tổng vệ sinh (1.000.000đ/gói)</a></li>
+          <li><a href="#dich-vu">Chăm sóc người già &amp; trẻ nhỏ</a></li>
+          <li><a href="#dich-vu">Sửa điện &amp; Vệ sinh máy lạnh</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>Hotline: <a href="tel:0365290805"><strong>0365 290 805</strong></a></li>
+          <li>App Khách: <a href="https://greenhouse-customer.vercel.app" target="_blank" rel="noopener noreferrer">greenhouse-customer.vercel.app</a></li>
+          <li>Hỗ trợ SOS: Có mặt sau 15 phút</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 GreenHouse. Tất cả quyền được bảo lưu.</p>
+      <p>e-KYC 100% · Escrow 100% · Top 3 Thường / Plus / Premium</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
